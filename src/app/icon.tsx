@@ -24,12 +24,11 @@ export default function Icon() {
           borderRadius: 6,
         }}
       >
-        <svg width="24" height="24" viewBox="0 0 64 64">
-          <path
-            fill="#ffffff"
-            d="M26 4h12a4 4 0 0 1 4 4v10.5a3.5 3.5 0 0 0-3.5 3.5v20a3.5 3.5 0 0 0 3.5 3.5V56a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V42H8a4 4 0 0 1-4-4V26a4 4 0 0 1 4-4h14V8a4 4 0 0 1 4-4Z"
-          />
-          <rect x="42.5" y="22" width="17.5" height="20" rx="4" fill="#e9b63a" />
+        <svg width="26" height="26" viewBox="0 0 64 64" fill="none" strokeWidth="7">
+          <path stroke="#ffffff" d="M42 17V15A10 10 0 0 0 22 15V37" />
+          <path stroke="#ffffff" d="M22 47V49A10 10 0 0 0 42 49V27" />
+          <path stroke="#e9b63a" d="M27 22H49A10 10 0 0 1 49 42H47" />
+          <path stroke="#e9b63a" d="M37 42H15A10 10 0 0 1 15 22H17" />
         </svg>
       </div>
     ),
