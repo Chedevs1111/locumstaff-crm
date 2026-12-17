@@ -17,9 +17,11 @@
     "linkInvalid": "이 링크로는 로그인할 수 없습니다. 이메일 인증 중이었다면 이미 인증이 완료되었을 수 있으니 아래에서 로그인하세요. 비밀번호 재설정은 새 링크를 요청한 뒤 요청한 브라우저에서 열어 주세요."
   },
   "Sidebar": {
-    "title": "WhatsApp용 CRM 템플릿",
+    "title": "LocumStaff",
     "primaryNav": "기본 메뉴",
     "dashboard": "대시보드",
+    "shifts": "근무",
+    "locums": "대체 인력",
     "inbox": "인박스",
     "notifications": "알림",
     "contacts": "연락처",
@@ -45,6 +47,8 @@
   },
   "Header": {
     "dashboard": "대시보드",
+    "shifts": "근무",
+    "locums": "대체 인력",
     "inbox": "인박스",
     "notifications": "알림",
     "contacts": "연락처",
@@ -1721,7 +1725,7 @@
       "done": "완료",
       "dialogTitle": "팀원 초대",
       "networkError": "서버에 연결할 수 없습니다. 다시 시도할까요?",
-      "fallbackAccountName": "우리 wacrm 계정",
+      "fallbackAccountName": "우리 LocumStaff 계정",
       "dialogDesc": "일회용 초대 링크를 생성합니다. WhatsApp, Slack 등 원하는 채널로 공유하세요 — 이메일 서비스가 필요하지 않습니다.",
       "roleLabel": "역할",
       "validForLabel": "링크 유효 기간",
@@ -2094,9 +2098,13 @@
         "dark": "다크"
       },
       "themes": {
+        "locumstaff": {
+          "name": "LocumStaff",
+          "tagline": "LocumStaff 브랜드의 녹색입니다."
+        },
         "violet": {
           "name": "바이올렛",
-          "tagline": "자신감에 경쾌함을 더한 기본 테마입니다."
+          "tagline": "자신감에 경쾌함을 더했습니다."
         },
         "emerald": {
           "name": "에메랄드",
@@ -2314,7 +2322,7 @@
     "titleJoin": "계정 만들고 참여하기",
     "title": "계정 만들기",
     "descJoin": "이메일을 인증한 뒤 초대를 수락해 팀에 참여하세요.",
-    "desc": "WhatsApp용 CRM Template을 시작하세요",
+    "desc": "LocumStaff를 시작하세요",
     "fullNameLabel": "이름",
     "fullNamePlaceholder": "홍길동",
     "emailLabel": "이메일",
@@ -2506,7 +2514,7 @@
     "lastMessage": " 고객의 마지막 메시지: “{message}”"
   },
   "Metadata": {
-    "description": "직접 호스팅할 수 있는 WhatsApp용 CRM 템플릿입니다."
+    "description": "근무, 대체 인력, WhatsApp을 한곳에서."
   },
   "Currency": {
     "USD": "미국 달러",
@@ -2978,7 +2986,7 @@
       "wabaIdDigits": "WhatsApp Business Account ID는 숫자만 포함해야 합니다 — Meta → WhatsApp → API Setup에서 복사하세요.",
       "pinDigits": "PIN은 정확히 6자리여야 합니다.",
       "validateFailed": "설정을 검증하지 못했습니다",
-      "numberLinkedElsewhere": "이 WhatsApp 전화번호는 이미 이 인스턴스의 다른 계정에 연결되어 있습니다. 각 전화번호는 하나의 wacrm 사용자에만 연결할 수 있습니다.",
+      "numberLinkedElsewhere": "이 WhatsApp 전화번호는 이미 이 인스턴스의 다른 계정에 연결되어 있습니다. 각 전화번호는 하나의 LocumStaff 사용자에만 연결할 수 있습니다.",
       "encryptFailed": "토큰을 암호화하지 못했습니다. 환경 변수의 ENCRYPTION_KEY가 유효한 64자 16진수 문자열인지 확인하세요.",
       "updateFailed": "설정을 업데이트하지 못했습니다",
       "saveFailed": "설정을 저장하지 못했습니다",

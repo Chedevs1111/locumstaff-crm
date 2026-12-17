@@ -92,6 +92,7 @@
 
 :root,
 html[data-mode="dark"] {
+  color-scheme: dark;
   --background: oklch(0.13 0.01 260);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.18 0.01 260);
@@ -125,6 +126,7 @@ html[data-mode="dark"] {
 }
 
 html[data-mode="light"] {
+  color-scheme: light;
   --background: oklch(0.99 0.002 260);
   --foreground: oklch(0.21 0.01 260);
   --card: oklch(1 0 0);
@@ -160,6 +162,32 @@ html[data-mode="light"] {
 /* ---- ACCENT: primary color ---- */
 
 :root,
+html[data-theme="locumstaff"] {
+  --primary: #14534b;
+  --primary-foreground: #ffffff;
+  --primary-hover: #1f7a6d;
+  --primary-soft: color-mix(in oklab, #14534b 12%, transparent);
+  --primary-soft-2: color-mix(in oklab, #14534b 20%, transparent);
+  --ring: #14534b;
+  --chart-1: #14534b;
+  --sidebar-primary: #14534b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-ring: #14534b;
+}
+
+html[data-theme="locumstaff"][data-mode="dark"] {
+  --primary: #5cb8a8;
+  --primary-foreground: #0b2f2b;
+  --primary-hover: #79cabb;
+  --primary-soft: color-mix(in oklab, #5cb8a8 12%, transparent);
+  --primary-soft-2: color-mix(in oklab, #5cb8a8 20%, transparent);
+  --ring: #5cb8a8;
+  --chart-1: #5cb8a8;
+  --sidebar-primary: #5cb8a8;
+  --sidebar-primary-foreground: #0b2f2b;
+  --sidebar-ring: #5cb8a8;
+}
+
 html[data-theme="violet"] {
   --primary: oklch(0.526 0.247 293);
   --primary-foreground: oklch(0.985 0 0);

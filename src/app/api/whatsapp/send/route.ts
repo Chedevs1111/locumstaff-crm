@@ -11,6 +11,7 @@ import {
   validateSendMessageParams,
   SendMessageError,
 } from '@/lib/whatsapp/send-message'
+import { containsSaId } from '@/lib/shifts/sa-id'
 import { isUniqueViolation } from '@/lib/contacts/dedupe'
 import { getT } from '@/lib/i18n/translate'
 
@@ -70,6 +71,14 @@ export async function POST(request: Request) {
           error:
             t('send.idsRequired'),
         },
+        { status: 400 }
+      )
+    }
+
+    // LocumStaff: ID numbers do not belong in WhatsApp chats.
+    if (typeof content_text === 'string' && containsSaId(content_text)) {
+      return NextResponse.json(
+        { error: 'This looks like an ID number, so it was not sent. Ask for it through a secure form instead.' },
         { status: 400 }
       )
     }
