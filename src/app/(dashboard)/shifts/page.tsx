@@ -79,12 +79,17 @@ export default function ShiftsPage() {
                 </h2>
                 {rows.length === 0 && <p className="text-sm text-muted-foreground">{column.empty}</p>}
                 <ul className="space-y-2">
-                  {rows.map((s) => (
-                    <li key={s.id}>
+                  {rows.map((s, i) => (
+                    // A shift that changes column mounts again there, so it slides in where it lands.
+                    <li
+                      key={s.id}
+                      className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 fill-mode-backwards duration-500"
+                      style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}
+                    >
                       <button
                         type="button"
                         onClick={() => setOpenId(s.id)}
-                        className={`w-full rounded-lg border bg-card p-4 text-left transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-primary ${
+                        className={`w-full rounded-lg border bg-card p-4 text-left transition duration-300 hover:border-primary hover:shadow-md motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-primary ${
                           s.status === 'held' ? 'border-primary' : 'border-border'
                         }`}
                       >

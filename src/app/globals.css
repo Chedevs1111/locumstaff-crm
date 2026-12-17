@@ -271,3 +271,35 @@ html[data-theme="rose"] {
     @apply font-sans;
   }
 }
+/* LocumStaff logo: the line draws itself, then the chest piece beats. */
+@media (prefers-reduced-motion: no-preference) {
+  .brand-line {
+    stroke-dasharray: 1;
+    animation: brand-draw 1.1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .brand-chest {
+    transform-origin: 49.5px 31px;
+    animation: brand-beat 4.5s 1.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+}
+@keyframes brand-draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}
+@keyframes brand-beat {
+  4% {
+    transform: scale(1.2);
+  }
+  9% {
+    transform: none;
+  }
+  13% {
+    transform: scale(1.12);
+  }
+  20%,
+  to {
+    transform: none;
+  }
+}

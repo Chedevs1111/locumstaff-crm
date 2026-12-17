@@ -96,7 +96,7 @@ export function ShiftDetail({
 
           <div className="flex-1 space-y-5 overflow-y-auto p-4">
             {booked && (
-              <section className="rounded-lg border border-primary/40 bg-primary/10 p-4">
+              <section className="rounded-lg border border-primary/40 bg-primary/10 p-4 duration-500 motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95">
                 <h3 className="font-semibold">
                   {holder?.name ?? 'This locum’s contact was deleted'}
                   {shift.status === 'held' ? ' said yes first' : ' is booked'}

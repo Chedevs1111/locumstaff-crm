@@ -90,8 +90,12 @@ export default function LocumsPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {rows.map((l) => (
-                  <TableRow key={l.contact_id}>
+                {rows.map((l, i) => (
+                  <TableRow
+                    key={l.contact_id}
+                    className="motion-safe:animate-in motion-safe:fade-in fill-mode-backwards duration-500"
+                    style={{ animationDelay: `${Math.min(i, 10) * 40}ms` }}
+                  >
                     <TableCell>
                       <button
                         type="button"
