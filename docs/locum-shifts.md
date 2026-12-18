@@ -54,7 +54,7 @@ In Settings, Templates, create this and submit it to Meta. Offers stay blocked u
 
 1. Invite coordinators under Settings, Members. Viewers can look but not send.
 2. Add each locum on the Locums page. Tick the opt-in box only if they agreed, and keep a record of when and how.
-3. Check each registration on the council's own register, then tick the box. The CRM does not contact HPCSA, SANC or SAPC.
+3. Check each registration on the HPCSA's own register, then tick the box. The CRM does not contact the HPCSA.
 
 ## 6. Try it with one coordinator first
 
@@ -68,7 +68,8 @@ Use two staff phones as locums, then check:
 
 ## How it behaves
 
-- **Who can be offered a shift:** same profession and province, registration checked, registration and indemnity valid on the day the shift ends, opted in, and not already booked then. This is checked when the offer goes out and again when they say yes.
+- **GPs only, for now:** the forms offer no other profession. The database already allows nurses, pharmacists, dentists and specialists, so adding one later needs no database change.
+- **Who can be offered a shift:** GPs in the same province, registration checked, registration and indemnity valid on the day the shift ends, opted in, and not already booked then. This is checked when the offer goes out and again when they say yes.
 - **Typed answers:** "Yes", "Ja", "Yebo", "No", "Nee" and "Cha" count only straight after an offer. Anything longer waits in the inbox for a person.
 - **24-hour rule:** WhatsApp allows ordinary messages only within 24 hours of the locum's last message. If a confirmation can't be sent, the booking stays and the CRM asks you to phone.
 - **Privacy:** typed chat messages containing a South African ID number are blocked. Photos, files and broadcasts are not checked.

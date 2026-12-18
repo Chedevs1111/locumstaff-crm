@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { useAuth } from '@/hooks/use-auth';
 import { findExistingContact } from '@/lib/contacts/dedupe';
-import { COUNCILS, PROFESSIONS, PROVINCES, type LocumProfile } from '@/lib/shifts/types';
+import { PROVINCES, type LocumProfile } from '@/lib/shifts/types';
 import { createClient } from '@/lib/supabase/client';
 import { parseInternationalPhone } from '@/lib/whatsapp/phone-utils';
 import { Field, SelectField } from './fields';
@@ -52,10 +52,10 @@ export function LocumForm({
     try {
       const number = form.registration_number!.trim();
       // A changed number is a new registration, so the old check no longer counts.
-      const sameRegistration = locum?.council === form.council && locum?.registration_number === number;
+      const sameRegistration = locum?.registration_number === number;
       const row = {
-        profession: form.profession,
-        council: form.council,
+        profession: 'gp',
+        council: 'HPCSA',
         registration_number: number,
         registration_checked_on: form.checked ? todayInSa() : sameRegistration ? locum!.registration_checked_on : null,
         registration_expires_on: form.registration_expires_on || null,
@@ -89,7 +89,7 @@ export function LocumForm({
       <SheetContent side="right" className="w-full border-border bg-popover p-0 text-popover-foreground sm:max-w-lg">
         <form onSubmit={save} className="flex h-full flex-col">
           <SheetHeader className="border-b border-border/50 p-4 pr-12">
-            <SheetTitle>{locum ? locum.contact.name || locum.contact.phone : 'Add a locum'}</SheetTitle>
+            <SheetTitle>{locum ? locum.contact.name || locum.contact.phone : 'Add a locum GP'}</SheetTitle>
           </SheetHeader>
           <div className="flex-1 space-y-4 overflow-y-auto p-4">
             {!locum && (
@@ -102,24 +102,15 @@ export function LocumForm({
                 </Field>
               </>
             )}
-            <SelectField
-              name="profession"
-              label="Profession"
-              options={Object.entries(PROFESSIONS)}
-              defaultValue={locum?.profession}
-            />
             <div className="grid grid-cols-2 gap-3">
               <SelectField name="province" label="Province" options={PROVINCES.map((p) => [p, p] as const)} defaultValue={locum?.province} />
               <Field id="city" label="Town or city">
                 <Input id="city" name="city" maxLength={60} defaultValue={locum?.city} />
               </Field>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <SelectField name="council" label="Council" options={COUNCILS.map((c) => [c, c] as const)} defaultValue={locum?.council} />
-              <Field id="registration_number" label="Registration number">
-                <Input id="registration_number" name="registration_number" required maxLength={40} defaultValue={locum?.registration_number} />
-              </Field>
-            </div>
+            <Field id="registration_number" label="HPCSA registration number">
+              <Input id="registration_number" name="registration_number" required maxLength={40} defaultValue={locum?.registration_number} />
+            </Field>
             <div className="grid grid-cols-2 gap-3">
               <Field id="registration_expires_on" label="Registration valid until">
                 <Input id="registration_expires_on" name="registration_expires_on" type="date" defaultValue={locum?.registration_expires_on ?? ''} />
@@ -131,7 +122,7 @@ export function LocumForm({
             <label className="flex items-start gap-3 text-sm">
               <input type="checkbox" name="checked" className="mt-0.5 size-4 accent-primary" />
               <span>
-                I checked this number on the council’s register today
+                I checked this number on the HPCSA register today
                 <span className="block text-muted-foreground">
                   {locum?.registration_checked_on ? `Last checked ${locum.registration_checked_on}` : 'Not checked yet'}
                 </span>

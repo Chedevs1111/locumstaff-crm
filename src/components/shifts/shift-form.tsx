@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/hooks/use-auth';
-import { PROFESSIONS, PROVINCES } from '@/lib/shifts/types';
+import { PROVINCES } from '@/lib/shifts/types';
 import { createClient } from '@/lib/supabase/client';
 import { Field, SelectField } from './fields';
 
@@ -40,7 +40,7 @@ export function ShiftForm({
         account_id: accountId,
         created_by: user?.id,
         facility: form.facility.trim(),
-        profession: form.profession,
+        profession: 'gp',
         province: form.province,
         city: form.city.trim(),
         starts_at: starts.toISOString(),
@@ -60,13 +60,12 @@ export function ShiftForm({
       <SheetContent side="right" className="w-full border-border bg-popover p-0 text-popover-foreground sm:max-w-lg">
         <form onSubmit={save} className="flex h-full flex-col">
           <SheetHeader className="border-b border-border/50 p-4">
-            <SheetTitle>New shift</SheetTitle>
+            <SheetTitle>New GP shift</SheetTitle>
           </SheetHeader>
           <div className="flex-1 space-y-4 overflow-y-auto p-4">
-            <Field id="facility" label="Practice or facility" hint="Locums see this only once you confirm them.">
+            <Field id="facility" label="Practice" hint="Locums see this only once you confirm them.">
               <Input id="facility" name="facility" required maxLength={120} />
             </Field>
-            <SelectField name="profession" label="Who is needed" options={Object.entries(PROFESSIONS)} />
             <div className="grid grid-cols-2 gap-3">
               <SelectField name="province" label="Province" options={PROVINCES.map((p) => [p, p] as const)} />
               <Field id="city" label="Town or city">

@@ -47,7 +47,7 @@ export default function LocumsPage() {
 
   const needle = search.trim().toLowerCase();
   const rows = locums?.filter((l) =>
-    [l.contact.name, l.contact.phone, l.city, l.province, PROFESSIONS[l.profession], l.registration_number].some((v) =>
+    [l.contact.name, l.contact.phone, l.city, l.province, l.registration_number].some((v) =>
       v?.toLowerCase().includes(needle)
     )
   );
@@ -72,7 +72,7 @@ export default function LocumsPage() {
         <>
           <Input
             aria-label="Search locums"
-            placeholder="Search by name, town, profession or number"
+            placeholder="Search by name, town or number"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="max-w-sm"

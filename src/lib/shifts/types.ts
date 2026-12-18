@@ -1,13 +1,6 @@
-export const PROFESSIONS = {
-  gp: 'GP',
-  nurse: 'Nurse',
-  pharmacist: 'Pharmacist',
-  dentist: 'Dentist',
-  specialist: 'Specialist',
-} as const;
+/** GPs only for now. The database already allows other professions and councils. */
+export const PROFESSIONS = { gp: 'GP' } as const;
 export type Profession = keyof typeof PROFESSIONS;
-
-export const COUNCILS = ['HPCSA', 'SANC', 'SAPC'] as const;
 
 export const PROVINCES = [
   'Eastern Cape',
@@ -40,7 +33,7 @@ export interface LocumProfile {
   contact_id: string;
   account_id: string;
   profession: Profession;
-  council: (typeof COUNCILS)[number];
+  council: 'HPCSA';
   registration_number: string;
   registration_checked_on: string | null;
   registration_expires_on: string | null;
